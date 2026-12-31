@@ -91,12 +91,11 @@ enum class BuildType {
         else -> false
     }
     val isMacOs get() = isIos || isAndroid || (this == macosArm64)
-
     val isWindowsOnly get() = when (this) {
         vStudio64, mingwX64 -> true
         else -> false
     }
-    val isWindows = isWindowsOnly || isAndroid
+    val isWindows get() = isWindowsOnly || isAndroid
     val isThisHost = when (host) {
         HostOs.LINUX -> isLinux
         HostOs.WINDOWS -> isWindows
