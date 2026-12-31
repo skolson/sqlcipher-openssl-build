@@ -76,15 +76,10 @@ abstract class OpensslBuildTask @Inject constructor(
             }
             BuildType.androidArm64,
             BuildType.androidX64 -> androidBuild(buildSrcDir, buildType)
-            BuildType.macosX64 -> {
-                linuxScript(buildSrcDir, "darwin64-x86_64-cc")
-                applePatterns + "*.dylib"
-            }
             BuildType.macosArm64 -> {
                 linuxScript(buildSrcDir, "darwin64-arm64-cc")
                 applePatterns + "*.dylib"
             }
-            BuildType.iosX64,
             BuildType.iosArm64,
             BuildType.iosSimulatorArm64 -> {
                 iosScript(buildSrcDir, buildType)
@@ -193,7 +188,6 @@ abstract class OpensslBuildTask @Inject constructor(
     companion object {
         val androidTargets = listOf("android-arm64", "android64-x86_64")
         val iosTargets = mapOf(
-            BuildType.iosX64 to "iossimulator-xcrun",
             BuildType.iosSimulatorArm64 to "iossimulator-arm64-xcrun",
             BuildType.iosArm64 to "ios64-cross"
         )

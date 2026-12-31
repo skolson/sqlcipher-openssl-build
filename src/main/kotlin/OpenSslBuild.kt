@@ -143,10 +143,8 @@ class OpenSslBuild(
                     BuildType.linuxX64,
                     BuildType.linuxArm64 -> {
                     }
-                    BuildType.macosX64,
                     BuildType.macosArm64,
                     BuildType.iosArm64,
-                    BuildType.iosX64,
                     BuildType.iosSimulatorArm64-> {
                     }
                 }

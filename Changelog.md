@@ -1,6 +1,18 @@
 ##GradleSqlCipher Change log
 
 ###Version history
+### 0.7.0 2027-01
+- Gradle 9.9.4
+  - version used to build plugin
+  - minimum Gradle version to use plugin is 9.6.0 or later
+- openssl retire two obsoleted options no-ecdh and no-ecdsa with no-ec to support 4.1.0 and later.
+  - Option no-ec has always also been specified so these two unsupported options were redundant anyway.
+- Gradle publish plugin 2.2.1
+- jgit 8.0.0.202612020050-r
+- Kotlin 2.3.21
+  - this version of kotlin requires Gradle 9.6.0 or later. Next release of plugin will use 2.4.21 which requires Gradle  9.9.0 or later to run safely  
+- macosX64 and iosX64 build targets no longer valid, as Kotlin is dropping support for them since Apple has.
+- OpenSSL 4.1.0 or later support
 
 ### 0.6.0 2026-06
 - Kotlin 2.3.20 (max supported for Gradle 9.5.1 plugins)

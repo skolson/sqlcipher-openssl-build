@@ -1,12 +1,12 @@
 [versions]
-pluginVersion = "0.6.0"
-agp = "9.4.0-alpha01"
-openssl = "4.0.1"
-sqlcipher = "4.16.0"
+pluginVersion = "0.7.0"
+agp = "9.7.0-alpha02"
+openssl = "4.4.1"
+sqlcipher = "4.22.0"
 
-kotlin = "2.3.20"
-gradlePublish = "2.1.0"
-jgit = "7.6.0.202603022253-r"
+kotlin = "2.3.21"
+gradlePublish = "2.2.1"
+jgit = "8.0.0.202612020050-r"
 
 [libraries]
 jgit = { module = "org.eclipse.jgit:org.eclipse.jgit", version.ref = "jgit" }

@@ -118,10 +118,8 @@ abstract class SqlcipherBuildTask @Inject constructor(
             BuildType.linuxArm64 -> linuxScript(s, t, i.absolutePath, lib.absolutePath, "--build=aarch64-linux-gnu")
             BuildType.androidX64,
             BuildType.androidArm64 -> androidBuild(buildType, s, t, i, lib)
-            BuildType.macosX64,
             BuildType.macosArm64,
             BuildType.iosArm64,
-            BuildType.iosX64,
             BuildType.iosSimulatorArm64 -> appleBuild(buildType, s, t, i)
         }
         targetsCopyTo?.invoke(buildType)?.let { targetDir ->

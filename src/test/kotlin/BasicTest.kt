@@ -25,21 +25,19 @@ internal class PluginBuildTest {
     import com.oldguy.gradle.BuildType
 
     plugins {
-        id("com.oldguy.gradle.sqlcipher-openssl-build") version "0.6.0"
+        id("com.oldguy.gradle.sqlcipher-openssl-build") version "0.7.0"
     }
    
 
     sqlcipher {
         useGit = false
-        version = "4.16.0"
+        version = "4.22.0"
         compilerOptions = SqlcipherExtension.defaultCompilerOptions
         buildCompilerOptions = mapOf(
             BuildType.androidX64 to SqlcipherExtension.androidCompilerOptions, 
             BuildType.androidArm64 to SqlcipherExtension.androidCompilerOptions, 
-            BuildType.iosX64 to SqlcipherExtension.iosCompilerOptions, 
             BuildType.iosArm64 to SqlcipherExtension.iosCompilerOptions, 
             BuildType.iosSimulatorArm64 to SqlcipherExtension.iosCompilerOptions, 
-            BuildType.macosX64 to SqlcipherExtension.macOsCompilerOptions,
             BuildType.macosArm64 to SqlcipherExtension.macOsCompilerOptions
         )
 
@@ -85,7 +83,7 @@ internal class PluginBuildTest {
             }
         }
         openssl {
-            tagName = "openssl-4.0.1"
+            tagName = "openssl-4.1.1"
             useGit = false
             configureOptions = OpensslExtension.smallConfigureOptions
             buildSpecificOptions = OpensslExtension.buildOptionsMap
@@ -95,9 +93,11 @@ internal class PluginBuildTest {
         Files.writeString(buildFile, ktsText)
 
         val result = gradleRunner
+            .forwardOutput()
             //.withArguments("sqlcipherBuildAll", "--stacktrace", "--warning-mode", "all")
             .withArguments("sqlcipherBuildmacosArm64", "--stacktrace", "--warning-mode", "all")
-            //.withArguments("opensslBuildiosX64", "--stacktrace", "--info", "-Dorg.gradle.debug=true", "--warning-mode", "all")
+            //.withArguments("opensslBuildmacosArm64", "--stacktrace", "--info", "-Dorg.gradle.debug=true", "--warning-mode", "all")
+            //.withArguments("opensslBuildmacosArm64", "--stacktrace", "--info", "--warning-mode", "all")
             //.withArguments("opensslBuildmingw64", "--stacktrace")
             //.withArguments("sqlcipherBuildvStudio64", "--stacktrace", "-Dorg.gradle.debug=true")
             //.withArguments("sqlcipherBuildmingwX64", "--stacktrace")

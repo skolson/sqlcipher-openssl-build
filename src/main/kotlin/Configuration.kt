@@ -42,19 +42,9 @@ enum class BuildType {
     linuxX64,
 
     /**
-     * IOS Simulator, MacOS hosts only
-     */
-    iosX64,
-
-    /**
      * IOS for ARM 64-bit, MacOS hosts only
      */
     iosArm64,
-
-    /**
-     * Mac OS Big Sur or later, 64 bit Intel/AMD architecture
-     */
-    macosX64,
 
     /**
      * Mac OS Big Sur or later, 64 bit ARM architecture
@@ -501,11 +491,9 @@ open class AppleToolExtension {
     var sdkVersion = "15"
     var sdkVersionMinimum = "14"
     var platforms = mapOf(
-        BuildType.iosX64 to "iPhoneSimulator",
         BuildType.iosSimulatorArm64 to "iPhoneSimulator",
         BuildType.iosArm64 to "iPhoneOS",
-        BuildType.macosArm64 to "MacOSX",
-        BuildType.macosX64 to "MacOSX"
+        BuildType.macosArm64 to "MacOSX"
     )
 
     fun platform(buildType: BuildType): String {
@@ -530,11 +518,7 @@ open class AppleToolExtension {
         val platform = "-isysroot ${crossPath(buildType)}/SDKs/${platform(buildType)}.sdk"
         return when(buildType) {
             BuildType.iosSimulatorArm64,
-            BuildType.iosX64 ->
-                listOf(platform, "-mios-simulator-version-min=$sdkVersionMinimum")
             BuildType.macosArm64,
-            BuildType.macosX64 ->
-                listOf(platform)
             BuildType.iosArm64 ->
                 listOf(platform, "-miphoneos-version-min=$sdkVersionMinimum")
             else ->
@@ -585,10 +569,10 @@ open class OpensslExtension {
                 "no-asm",
                 "no-idea", "no-camellia",
                 "no-seed", "no-bf", "no-cast", "no-rc2", "no-rc4", "no-rc5", "no-md2",
-                "no-md4", "no-ecdh", "no-sock",
-                "no-dsa", "no-dh", "no-ec", "no-ecdsa", "no-tls1",
+                "no-md4", "no-sock",
+                "no-dsa", "no-dh", "no-ec", "no-tls1",
                 "no-rfc3779", "no-whirlpool", "no-srp",
-                "no-mdc2", "no-ecdh", "no-srtp")
+                "no-mdc2", "no-srtp")
         val iosConfigureOptions = listOf(
             "no-dso", "no-async", "no-shared"
         )
@@ -598,8 +582,6 @@ open class OpensslExtension {
             BuildType.linuxX64 to iosConfigureOptions,
             BuildType.linuxArm64 to iosConfigureOptions,
             BuildType.iosArm64 to iosConfigureOptions,
-            BuildType.iosX64 to iosConfigureOptions,
-            BuildType.macosX64 to iosConfigureOptions,
             BuildType.macosArm64 to iosConfigureOptions
         )
     }
