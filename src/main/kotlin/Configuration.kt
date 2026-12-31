@@ -77,11 +77,25 @@ enum class BuildType {
     ;
 
     val host = HostOs.query()
-    val isAndroid = ordinal == 6 || ordinal == 7
-    val isLinux = isAndroid || ordinal == 1 || ordinal == 9
-    val isIos = ordinal == 2 || ordinal == 3 || ordinal == 10
-    val isMacOs = isIos || isAndroid || ordinal == 4 || ordinal == 5
-    val isWindowsOnly = when (ordinal) { 0, 8 -> true else -> false }
+    val isAndroid get() = when (this) {
+        androidArm64, androidX64 -> true
+        else -> false
+    }
+    val isLinux
+        get() = isAndroid || when (this) {
+            linuxX64, linuxArm64 -> true
+            else -> false
+        }
+    val isIos get() = when (this) {
+        iosArm64, iosSimulatorArm64 -> true
+        else -> false
+    }
+    val isMacOs get() = isIos || isAndroid || (this == macosArm64)
+
+    val isWindowsOnly get() = when (this) {
+        vStudio64, mingwX64 -> true
+        else -> false
+    }
     val isWindows = isWindowsOnly || isAndroid
     val isThisHost = when (host) {
         HostOs.LINUX -> isLinux
