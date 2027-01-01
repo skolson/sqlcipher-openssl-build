@@ -96,7 +96,7 @@ enum class BuildType {
         else -> false
     }
     val isWindows get() = isWindowsOnly || isAndroid
-    val isThisHost = when (host) {
+    val isThisHost get() = when (host) {
         HostOs.LINUX -> isLinux
         HostOs.WINDOWS -> isWindows
         HostOs.MAC -> isMacOs
