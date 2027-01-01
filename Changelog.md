@@ -13,6 +13,8 @@
   - this version of kotlin requires Gradle 9.6.0 or later. Next release of plugin will use 2.4.21 which requires Gradle  9.9.0 or later to run safely  
 - macosX64 and iosX64 build targets no longer valid, as Kotlin is dropping support for them since Apple has.
 - OpenSSL 4.1.0 or later support
+- Use the correct -mios-simulator-version-min compiler option on IOS simulator builds instead of the prior -miphoneos-version-min which lead to a bunch of incompatible sysroot warnings on simulator builds. This changes simulator builds for both OpenSSL and SqlCipher
+- Added two console messages to show info about why a build task is being skipped by the plugin
 
 ### 0.6.0 2026-06
 - Kotlin 2.3.20 (max supported for Gradle 9.5.1 plugins)

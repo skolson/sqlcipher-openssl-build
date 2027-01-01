@@ -19,11 +19,9 @@ At a high level, this is current status and near-term plans for the plugin. See 
     - Android 64 bit (androidArm64, androidX64) builds using NDK 
     - Android 64 bit (androidArm64, androidX64) builds using NDK 
 - MacOS builds
-    - iosX64 (simulator)
     - iosArm64
     - iosSimulatorArm64
-    - macX64 - mac on intel
-    - macArm64 - mac on M1 or other 64-bit Arm chip
+    - macArm64 - mac on 64-bit Arm chip
     - Android 64 bit (androidArm64, androidX64) builds using NDK r29 or later
 - Published in the Gradle plugin repository under name `sqlcipher-openssl-build` 
 - Android configuration - easy add of extra source files (JNI wrappers) to standard library
@@ -52,6 +50,7 @@ The plugin successfully performs 64 bit builds of these combinations.  Other unl
 | 3.2.1           | 4.5.6            | 3.44.2         |
 | 3.5.1           | 4.9.0*           | 3.49.2         |  
 | 4.0.1           | 4.16.0*          | 3.53.1         |  
+| 4.1.1 | 4.22.0 | 3.55.0 |
 
 NOTE: SqlCipher 4.9.0 builds produce the same libraries but under new names. The old make artifacts libsqlcipher.so and libsqlcipher.a are now libsqlite3.so and libsqlite3.a. So any CInterop usage will need a change to the .def file to look for the new name in each target.  Also 4.7.0 changed some build options, plugin adapts based on build.
 
@@ -92,9 +91,7 @@ There is some complexity involved with correctly building OpenSSL and SqlCipher 
         - gcc
         - Android NDK androidArm64, androidX64
     - MacOS
-        - iosX64 (simulator on intel)
         - iosArm64 
-        - MacOS 64-bit intel
         - MacOS 64-bit ARM
         - Android NDK androidArm64, androidX64
 
@@ -102,7 +99,7 @@ There is some complexity involved with correctly building OpenSSL and SqlCipher 
 - Provide additional documentation on platform-specific build details, with initial focus on Windows host builds. 
 
 ## Environments 
-This plugin has been tested with Gradle up to 8.6 so far. Older than V6.6.1 versions of Gradle should work, but are untested.  Host operating systems tested so far include Windows 10 and 11, Ubuntu 14.04, macOS Big Sur. Plugin source is Kotlin 1.5.31. 
+This plugin has been tested with Gradle up to 9.4.4 so far.  Host operating systems tested so far include Windows 10 and 11, Ubuntu (multiple), macOS (multiple). Windows support is not being kept current however, as I no longer use Windows. 
 
 Windows support is included for three tool chains, each with its own requirements. Windows builds have to be run on a Windows host:
 - Visual Studio 2019 Community Edition
@@ -123,23 +120,22 @@ Windows support is included for three tool chains, each with its own requirement
         - [NASM 2.15.05](https://www.nasm.us/)
     - **Note** - OpenSSL requires linux-oriented perl support, which is provided by the base MSYS2 install
     - **Note** - to avoid potential path issues, **do not** install MSYS2 in a directory that contains any embedded blanks anywhere in the absolute path (i.e.: "c:\Program Files\msys2" is bad).
-- CLang is not currently supported but could be easily added if there is interest.
 - Android NDK
     - Android Studio 4.0 or later, use SDK manager to install current versions:
         - NDK (side-by-side) version r20b through r29 tested
         - CMake 4.1.2 (default with newer NDKs)
 - LinuxX64 
   - requires gcc and perl  
-  - build process works on Ubuntu 24.04.2, has not been tested on other distros.  There are no known specific requirements for Ubuntu, other distros that have perl and gcc have a shot to work :-).
+  - There are no known specific requirements for Ubuntu, other distros that have perl and gcc have a shot to work :-).
 
 Mac OS support        
 - OpenSSL 3.x build sometimes issues warning "Cannot find WWW::Curl::Easy" in podpath", but still seems to work. This warning no longer happens on 3.5.0
 - all Apple builds use the standard SDK path structure and the default links for each platform, so the SDK version used is determined by the SDK install. Explicit configuration of an older installed SDK is not supported (but would be an easy pull request if desired).
-- both kotlin targets macosX64 and macosArm64 are supported.
+- macosArm64 is supported.
 
 IOS support
 - Xcode 13.x or later standard install used
-- iPhoneOS 64 bit, iosX64 (simulator) and iosSimulatorArm64 build types are supported. 
+- iPhoneOS 64 bit, iosSimulatorArm64 build types are supported. 
 
 ## Features
 - Current support is for 64-bit builds only on all platforms.
@@ -152,9 +148,7 @@ IOS support
         - androidArm64
         - androidX64
     - Apple Mac builds
-        - macX64 Mac on intel
-        - macArm64 Mac on Arm (like Mac on M1 chip)
-        - iosX64 (IOS simulator on intel)
+        - macArm64 Mac on Arm 
         - iosArm64 
 
 - one or more of these can be specified. Build types declared that cannot be run on the current Host OS will be skipped.
@@ -181,7 +175,7 @@ Use the plugins DSL in build.gradle.kts to declare enable the plugin:
 ```
     plugins {
             ...
-            id("com.oldguy.gradle.sqlcipher-openssl-build") version "0.6.0"
+            id("com.oldguy.gradle.sqlcipher-openssl-build") version "0.7.0"
     }
 ```
 
@@ -193,7 +187,7 @@ The DSL to configure the plugin for a windows hosted build producing Visual Stud
 
     sqlcipher {
         useGit = false
-        version = "4.16.0"
+        version = "4.22.0"
         compilerOptions = SqlcipherExtension.defaultCompilerOptions
         buildCompilerOptions = mapOf(
             BuildType.androidX64 to SqlcipherExtension.androidCompilerOptions, 
@@ -250,7 +244,7 @@ The DSL to configure the plugin for a windows hosted build producing Visual Stud
             }
         }
         openssl {
-            tagName = "openssl-4.0.1"
+            tagName = "openssl-4.1.1"
             useGit = false
             configureOptions = OpensslExtension.smallConfigureOptions
             buildSpecificOptions = OpensslExtension.buildOptionsMap
@@ -274,7 +268,7 @@ The gradle command line logging option `--info` can be specified to cause verbos
 
 **Note** - The build process is kinda long for OpenSSL and has to happen for each target. On a decent but not high-end build machine OpenSSL for mingw64 takes about 5 minutes to build. Linux OpenSSL builds are significantly faster. SqlCipher builds much quicker, but patience is required when running lots of target builds in one Gradle run. 
 
-## Usage Exapmle
+## Usage Example
 
 For an example that uses this plugin to build a kotlin multi-platform library, see GitHub repo: https://github.com/skolson/KmpSqlencrypt. It has working usage of these types:
 - C++ thin wrapper accessed via JNI and built with the Android NDK abd CMake for use with Android builds

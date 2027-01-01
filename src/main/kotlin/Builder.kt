@@ -2,6 +2,7 @@ package com.oldguy.gradle
 
 import org.gradle.api.GradleException
 import org.gradle.api.Project
+import org.gradle.api.logging.Logging
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.process.ExecOperations
 import org.gradle.process.ExecResult
@@ -215,7 +216,12 @@ abstract class Builder(
      * @return true if build type is in configured list and is valid for the current host OS.
      */
     fun taskOk(builds: List<BuildType>, buildType: BuildType): Boolean {
-        return builds.contains(buildType) && buildType.isThisHost
+        val rc = builds.isEmpty() || builds.contains(buildType)
+        if (!rc)
+            logger.lifecycle("buildType: $buildType, isThisHost: ${buildType.isThisHost}, is not in configured list of builds: ${builds}")
+        if (!buildType.isThisHost)
+            logger.lifecycle("buildType: $buildType is not supported on this host")
+        return rc && buildType.isThisHost
     }
 
     fun makeRunner(): Runner {
@@ -226,6 +232,7 @@ abstract class Builder(
         const val windowsArchiveSuffix = ".zip"
         const val linuxArchiveSuffix = ".tar.gz"
 
+        private val logger = Logging.getLogger(Builder::class.java)
         fun isWindowsArchive(archiveFile: File): Boolean {
             val fileName = archiveFile.name.lowercase()
             return fileName.endsWith(windowsArchiveSuffix)

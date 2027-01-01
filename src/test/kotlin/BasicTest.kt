@@ -43,8 +43,7 @@ internal class PluginBuildTest {
 
         //builds("vStudio64", "androidX64", "androidArm64", "mingwX64", "linuxX64", "linuxArm64")
         //builds("androidX64", "androidArm64")
-        builds("macosArm64")
-        //builds(BuildType.appleBuildTypes) 
+        builds(BuildType.appleBuildTypes) 
         //builds("iosSimulatorArm64")
         
         val androidMainDirectory = projectDir.resolve("src").resolve("androidMain")
@@ -94,8 +93,9 @@ internal class PluginBuildTest {
 
         val result = gradleRunner
             .forwardOutput()
-            //.withArguments("sqlcipherBuildAll", "--stacktrace", "--warning-mode", "all")
-            .withArguments("sqlcipherBuildmacosArm64", "--stacktrace", "--warning-mode", "all")
+            .withArguments("sqlcipherBuildAll", "--stacktrace", "--warning-mode", "all")
+            //.withArguments("sqlcipherBuildmacosArm64", "--stacktrace", "--warning-mode", "all")
+            //.withArguments("sqlcipherBuildiosSimulatorArm64", "--stacktrace", "--warning-mode", "all")
             //.withArguments("opensslBuildmacosArm64", "--stacktrace", "--info", "-Dorg.gradle.debug=true", "--warning-mode", "all")
             //.withArguments("opensslBuildmacosArm64", "--stacktrace", "--info", "--warning-mode", "all")
             //.withArguments("opensslBuildmingw64", "--stacktrace")
@@ -103,7 +103,6 @@ internal class PluginBuildTest {
             //.withArguments("sqlcipherBuildmingwX64", "--stacktrace")
             //.withArguments("sqlcipherBuildandroidArm64", "--stacktrace", "--warning-mode", "all")
             //.withArguments("sqlcipherBuildandroidX64", "--stacktrace")
-            //.withArguments("sqlcipherBuildAll", "--stacktrace", "--warning-mode", "all")
             .build()
         println(result.output)
     }

@@ -530,10 +530,12 @@ open class AppleToolExtension {
     fun options(buildType: BuildType): List<String> {
         val platform = "-isysroot ${crossPath(buildType)}/SDKs/${platform(buildType)}.sdk"
         return when(buildType) {
-            BuildType.iosSimulatorArm64,
-            BuildType.macosArm64,
+            BuildType.iosSimulatorArm64->
+                listOf(platform, "-mios-simulator-version-min=$sdkVersionMinimum")
             BuildType.iosArm64 ->
                 listOf(platform, "-miphoneos-version-min=$sdkVersionMinimum")
+            BuildType.macosArm64 ->
+                listOf(platform)
             else ->
                 throw GradleException("Bug: invalid Apple buildType: $buildType")
         }
