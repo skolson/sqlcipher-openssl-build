@@ -1,6 +1,6 @@
 [versions]
 pluginVersion = "0.7.0"
-agp = "9.7.0-alpha02"
+agp = "9.7.0-alpha03"
 openssl = "4.4.1"
 sqlcipher = "4.22.0"
 

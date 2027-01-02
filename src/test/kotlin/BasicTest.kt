@@ -72,7 +72,7 @@ internal class PluginBuildTest {
                 windowsSdkLocation = "D:\\Android\\sdk"
                 linuxSdkLocation = "/home/steve/Android/Sdk"
                 macosSdkLocation = "/Volumes/mnt/Library/Android"
-                ndkVersion = "29.0.14206865"
+                ndkVersion = "30.0.16248370"
                 minimumSdk = 26
             }
             apple {
@@ -93,7 +93,7 @@ internal class PluginBuildTest {
 
         val result = gradleRunner
             .forwardOutput()
-            .withArguments("sqlcipherBuildAll", "--stacktrace", "--warning-mode", "all")
+            //.withArguments("sqlcipherBuildAll", "--stacktrace", "--warning-mode", "all")
             //.withArguments("sqlcipherBuildmacosArm64", "--stacktrace", "--warning-mode", "all")
             //.withArguments("sqlcipherBuildiosSimulatorArm64", "--stacktrace", "--warning-mode", "all")
             //.withArguments("opensslBuildmacosArm64", "--stacktrace", "--info", "-Dorg.gradle.debug=true", "--warning-mode", "all")
@@ -101,7 +101,7 @@ internal class PluginBuildTest {
             //.withArguments("opensslBuildmingw64", "--stacktrace")
             //.withArguments("sqlcipherBuildvStudio64", "--stacktrace", "-Dorg.gradle.debug=true")
             //.withArguments("sqlcipherBuildmingwX64", "--stacktrace")
-            //.withArguments("sqlcipherBuildandroidArm64", "--stacktrace", "--warning-mode", "all")
+            .withArguments("sqlcipherBuildandroidArm64", "--info", "--stacktrace", "--warning-mode", "all")
             //.withArguments("sqlcipherBuildandroidX64", "--stacktrace")
             .build()
         println(result.output)

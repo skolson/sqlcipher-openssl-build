@@ -131,7 +131,7 @@ class Runner(
             }
             copySpec.into(targetDir)
         }
-        logger.info("Copied $patterns to ${targetDir.absolutePath}")
+        logger.info("Copied $patterns to ${targetDir.absolutePath} from ${srcDir.absolutePath}")
     }
 
     companion object {
